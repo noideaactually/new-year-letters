@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Year Letters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Silkscreen&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section id="homeView" class="card">
+      <h1 class="warning">
+        <span class="warn-icon" aria-hidden="true">⚠</span>
+        WARNING
+      </h1>
+      <p class="subtitle">GIFTS MAY CAUSE HAPPY DANCES</p>
+
+      <button id="bunnyBtn" class="bunny-btn" type="button" aria-label="Pat the bunny to get started">
+        <img id="bunnyImg" src="bunny-open.png" alt="Cute bunny" class="bunny-img" />
+        <span class="glitter g1" aria-hidden="true">✦</span>
+        <span class="glitter g2" aria-hidden="true">✧</span>
+        <span class="glitter g3" aria-hidden="true">✦</span>
+      </button>
+
+      <p class="cta-text">Pat her to get started</p>
+      <p id="patHint" class="pat-hint" aria-live="polite"></p>
+    </section>
+
+    <!-- আগের menuView, composeView, envelopeView অপরিবর্তিত -->
+    <section id="menuView" class="card hidden">
+      <p class="eyebrow">NEW YEAR LETTER STUDIO</p>
+      <h2 class="menu-title">What do you want to do?</h2>
+      <div class="actions">
+        <button id="getLinkBtn" class="btn primary" type="button">Get My Inbox Link</button>
+        <button id="writeLetterBtn" class="btn" type="button">Write &amp; Send a Letter</button>
+        <button id="backHomeBtn" class="btn ghost" type="button">Back to Bunny</button>
+      </div>
+      <div id="inboxBox" class="inbox-box hidden">
+        <label for="inboxUrl">Your shareable link (friends write to you here):</label>
+        <div class="copy-row">
+          <input id="inboxUrl" type="text" readonly />
+          <button id="copyBtn" class="btn small" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="composeView" class="card hidden">
+      <p class="eyebrow">TEMPLATE &amp; ENVELOPE</p>
+      <h2 class="menu-title">Decorate Your Letter</h2>
+      <div class="field">
+        <label for="templateSelect">Template</label>
+        <select id="templateSelect">
+          <option value="ivory">Royal Ivory</option>
+          <option value="vintage">Vintage Parchment</option>
+          <option value="midnight">Midnight Ethereal</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="toInput">To</label>
+        <input id="toInput" type="text" placeholder="Friend's name" />
+      </div>
+      <div class="field">
+        <label for="msgInput">New Year Letter</label>
+        <textarea id="msgInput" rows="4" placeholder="Write your wishes..."></textarea>
+      </div>
+      <div class="actions">
+        <button id="sealBtn" class="btn primary" type="button">Seal in Envelope &amp; Make Link</button>
+        <button id="backMenuBtn" class="btn ghost" type="button">Back</button>
+      </div>
+      <div id="shareResult" class="inbox-box hidden">
+        <p class="note">Shareable letter link ready:</p>
+        <div class="copy-row">
+          <input id="letterUrl" type="text" readonly />
+          <button id="openEnvelopeBtn" class="btn small" type="button">Open</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="envelopeView" class="card hidden">
+      <div id="envelope" class="envelope closed" role="button" tabindex="0" aria-label="Tap envelope to open letter">
+        <div class="flap"></div>
+        <div class="letter-paper">
+          <p id="letterTo" class="letter-to"></p>
+          <p id="letterBody" class="letter-body"></p>
+        </div>
+      </div>
+      <p class="cta-text">Tap the envelope to unseal</p>
+      <button id="createNewBtn" class="btn ghost" type="button">Create Your Own</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
